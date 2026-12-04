@@ -34,16 +34,16 @@ export class ChatFeed {
       const amount = document.createElement('span');
       amount.className = 'donate-amount';
       amount.textContent = `${message.donate.amount.toLocaleString('vi-VN')}đ`;
-      meta.append(username, amount);
+      meta.append(username, time, amount);
       const body = document.createElement('p');
       body.className = 'donate-body';
-      body.textContent = message.text;
+      this.appendMessageText(body, message.text, message.replyTo);
       row.append(meta, body);
       this.onDonate();
     } else {
       const body = document.createElement('p');
       body.className = 'message-body';
-      body.textContent = message.text;
+      this.appendMessageText(body, message.text, message.replyTo);
       meta.append(username, time);
       row.append(meta, body);
     }
@@ -72,6 +72,35 @@ export class ChatFeed {
     welcome.className = 'chat-welcome';
     welcome.innerHTML = '<span class="welcome-sparkle">✦</span><strong>Khung chat đã sẵn sàng</strong><span>Chọn chủ đề và bấm Bắt đầu mô phỏng để xem cộng đồng trò chuyện.</span>';
     this.root.replaceChildren(welcome);
+  }
+
+  private appendMessageText(element: HTMLElement, text: string, replyTo?: string): void {
+    let content = text;
+    if (
+      replyTo &&
+      !content.trimStart().toLocaleLowerCase().startsWith(`@${replyTo}`.toLocaleLowerCase())
+    ) {
+      content = `@${replyTo} ${content}`;
+    }
+
+    const mentionPattern = /@[\p{L}\p{N}_.-]+/gu;
+    let lastIndex = 0;
+    for (const match of content.matchAll(mentionPattern)) {
+      const index = match.index;
+      if (index > lastIndex) {
+        element.append(document.createTextNode(content.slice(lastIndex, index)));
+      }
+
+      const mention = document.createElement('span');
+      mention.className = 'chat-mention';
+      mention.textContent = match[0];
+      element.append(mention);
+      lastIndex = index + match[0].length;
+    }
+
+    if (lastIndex < content.length) {
+      element.append(document.createTextNode(content.slice(lastIndex)));
+    }
   }
 
   private trimOldMessages(): void {

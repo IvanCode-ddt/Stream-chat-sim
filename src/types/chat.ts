@@ -11,12 +11,12 @@ export interface ChatMessage {
   color: string;
   text: string;
   timestamp: number;
+  replyTo?: string;
   donate?: DonateInfo;
 }
 
 export interface StreamConfig {
   topic: string;
-  randomTopic: boolean;
   donationsEnabled: boolean;
 }
 
@@ -35,9 +35,16 @@ export interface ViewerPersona {
 }
 
 export interface GeneratedChatMessage {
-  username: string;
+  user: string;
+  msg: string;
   color: string;
-  text: string;
+  replyTo: string;
   isDonate: boolean;
-  donateAmount: number;
+  amount: string;
+}
+
+export interface GeneratedChatBatch {
+  activeTopic: string;
+  topicShifted: boolean;
+  messages: GeneratedChatMessage[];
 }

@@ -1,3 +1,4 @@
+import { CHAT_BATCH_SIZE } from '../config/presets';
 import type { EngineStats } from '../types/chat';
 
 export class TelemetryBar {
@@ -12,7 +13,7 @@ export class TelemetryBar {
           <span class="telemetry-state" data-state="IDLE"><i></i><b>IDLE</b></span>
         </div>
         <span class="telemetry-divider"></span>
-        <div class="telemetry-item"><span class="telemetry-label">BUFFER</span><strong><span data-buffer>0</span><small> / 40</small></strong></div>
+        <div class="telemetry-item"><span class="telemetry-label">BUFFER</span><strong><span data-buffer>0</span><small> / ${CHAT_BATCH_SIZE}</small></strong></div>
         <span class="telemetry-divider"></span>
         <div class="telemetry-item"><span class="telemetry-label">API REQUESTS</span><strong data-requests>0</strong></div>
         <div class="telemetry-footnote"><span class="pulse-dot"></span> LIVE TELEMETRY</div>

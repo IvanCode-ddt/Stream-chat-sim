@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e0b14" />
+    <meta name="description" content="Mô phỏng kênh chat livestream tiếng Việt với Gemini AI." />
+    <title>Stream Chat Lab — Mô phỏng livestream</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Stream Chat Lab - trang chủ">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>stream<span class="brand-accent">lab</span></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="local-badge"><span class="local-dot"></span> CLIENT-SIDE SIMULATION</span>
+          <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.3-2.62 5.25-5.11 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          </a>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR LIVESTREAM PLAYGROUND</div>
+          <h1>Chat room <span>generator</span></h1>
+          <p>Tạo không khí livestream chân thực. Chọn chủ đề, bật stream và để cộng đồng lên tiếng.</p>
+        </section>
+
+        <div class="dashboard">
+          <aside class="control-column" aria-label="Điều khiển mô phỏng">
+            <div id="control-panel"></div>
+          </aside>
+
+          <section class="stream-column" aria-label="Mô phỏng livestream">
+            <div class="stream-preview">
+              <div class="preview-noise"></div>
+              <div class="preview-content">
+                <div class="live-pill"><span></span> LIVE SIMULATION</div>
+                <div class="preview-center">
+                  <div class="play-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6V6Z"/></svg></div>
+                  <span class="preview-caption">Phòng chat đang chờ bạn</span>
+                </div>
+                <div class="preview-footer">
+                  <div class="avatar-stack" aria-hidden="true"><i>🎮</i><i>🦊</i><i>🐸</i></div>
+                  <span>Không cần đăng nhập</span>
+                  <span class="preview-live-viewers"><b></b> <span id="viewer-count">0</span> đang xem</span>
+                </div>
+              </div>
+            </div>
+            <div class="chat-panel">
+              <div class="chat-heading">
+                <div>
+                  <h2>Live chat</h2>
+                  <span class="chat-subtitle">Cộng đồng đang trò chuyện</span>
+                </div>
+                <div class="chat-heading-actions"><span class="chat-status"><i></i><span id="chat-status-text">Sẵn sàng</span></span></div>
+              </div>
+              <div id="chat-feed" class="chat-feed" role="log" aria-live="polite" aria-label="Tin nhắn livestream"></div>
+              <div class="chat-input-preview" aria-hidden="true">
+                <span>Chỉ xem mô phỏng</span>
+                <button type="button" disabled title="Chỉ dành cho người xem">➤</button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div id="telemetry-bar"></div>
+        <div id="app-notice" class="app-notice" role="status" aria-live="polite" hidden></div>
+        <footer class="footer"><span>STREAMLAB <b>·</b> CHAT ENGINE PROTOTYPE</span><span>Được tạo cho creator &amp; game devs <span aria-hidden="true">✦</span></span></footer>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

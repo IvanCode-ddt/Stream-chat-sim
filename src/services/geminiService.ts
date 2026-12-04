@@ -125,9 +125,9 @@ export async function generateChatBatch(
 
   let response: Response;
   try {
-    response = await requestModel('gemini-2.5-flash');
-    if (response.status === 404) {
-      response = await requestModel('gemini-2.5-flash-lite');
+    response = await requestModel('gemini-3.5-flash-lite');
+    if (response.status === 404 || response.status === 503) {
+      response = await requestModel('gemini-3.5-flash');
     }
   } catch (error) {
     if (signal.aborted) throw error;

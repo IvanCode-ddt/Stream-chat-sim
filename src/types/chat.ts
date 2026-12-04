@@ -20,12 +20,19 @@ export interface StreamConfig {
   donationsEnabled: boolean;
 }
 
+export interface RegularDonor {
+  username: string;
+  color: string;
+  biography: string;
+}
+
 export type EngineState = 'IDLE' | 'FETCHING' | 'STREAMING';
 
 export interface EngineStats {
   state: EngineState;
   buffer: number;
   totalRequests: number;
+  notice: string;
 }
 
 export interface ViewerPersona {

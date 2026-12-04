@@ -1,4 +1,4 @@
-import type { DonateTier } from '../types/chat';
+import type { DonateTier, RegularDonor } from '../types/chat';
 
 export interface StreamTopic {
   id: string;
@@ -68,9 +68,44 @@ export const DONATE_PRESETS: DonatePreset[] = [
   { amount: 500_000, tier: 'pink', color: '#fb7185', label: '500.000đ' },
 ];
 
+export const REGULAR_DONORS: RegularDonor[] = [
+  {
+    username: 'Kenji_Tokyo',
+    color: '#67c7ff',
+    biography: 'Kỹ sư cầu nối làm việc tại Nhật, hay thức khuya OT và nhớ những món ăn Việt Nam.',
+  },
+  {
+    username: 'Dr_MinhAnh',
+    color: '#8ce0b5',
+    biography: 'Bác sĩ nội trú thường trực đêm ở bệnh viện, tranh thủ giờ nghỉ nghe stream cho đỡ buồn ngủ.',
+  },
+  {
+    username: 'BaChu_XuongCoKhi',
+    color: '#ffc36b',
+    biography: 'Chủ xưởng cơ khí nhỏ ở Bình Dương, buổi tối nhâm nhi trà đặc và chốt đơn hàng.',
+  },
+  {
+    username: 'HoangTu_TayHo',
+    color: '#e6a1ff',
+    biography: 'Thanh niên Hà Nội mê xe cộ, đồng hồ cơ và thỉnh thoảng đi du lịch bụi ở nước ngoài.',
+  },
+  {
+    username: 'Huy_CanhNen',
+    color: '#ff8e9e',
+    biography: 'Trader hay thức đêm canh biểu đồ tài chính, lúc lãi lúc lỗ và thích tâm sự chuyện đời.',
+  },
+  {
+    username: 'Linh_Designer',
+    color: '#a9a4ff',
+    biography: 'Freelancer thiết kế đồ họa ở Đà Nẵng, thường làm xuyên đêm với khách hàng nước ngoài.',
+  },
+];
+
 export const CHAT_BATCH_SIZE = 15;
-export const CHAT_REFILL_THRESHOLD = 3;
-export const MAX_CHAT_MESSAGES = 150;
+export const CHAT_REFILL_THRESHOLD = 5;
+export const MAX_VISIBLE_MESSAGES = 9;
+export const MIN_TOPIC_ARC_BATCHES = 2;
+export const MAX_TOPIC_ARC_BATCHES = 3;
 
 export function getDonatePreset(amount: number): DonatePreset {
   return DONATE_PRESETS.find((preset) => preset.amount === amount) ?? DONATE_PRESETS[0];

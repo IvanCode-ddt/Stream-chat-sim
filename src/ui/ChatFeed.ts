@@ -1,4 +1,4 @@
-import { MAX_CHAT_MESSAGES } from '../config/presets';
+import { MAX_VISIBLE_MESSAGES } from '../config/presets';
 import type { ChatMessage } from '../types/chat';
 
 export class ChatFeed {
@@ -50,7 +50,6 @@ export class ChatFeed {
 
     this.root.append(row);
     this.trimOldMessages();
-    this.root.scrollTop = this.root.scrollHeight;
   }
 
   addSystemMessage(text: string): void {
@@ -60,7 +59,6 @@ export class ChatFeed {
     node.append(document.createTextNode(text));
     this.root.append(node);
     this.trimOldMessages();
-    this.root.scrollTop = this.root.scrollHeight;
   }
 
   clear(): void {
@@ -104,8 +102,14 @@ export class ChatFeed {
   }
 
   private trimOldMessages(): void {
-    while (this.root.children.length > MAX_CHAT_MESSAGES) {
-      this.root.firstElementChild?.remove();
+    const visibleMessages = Array.from(this.root.children).filter(
+      (element) => !element.classList.contains('message-removing'),
+    );
+    while (visibleMessages.length > MAX_VISIBLE_MESSAGES) {
+      const oldest = visibleMessages.shift();
+      if (!oldest) return;
+      oldest.classList.add('message-removing');
+      window.setTimeout(() => oldest.remove(), 180);
     }
   }
 }

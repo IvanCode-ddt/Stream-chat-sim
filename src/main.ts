@@ -62,11 +62,6 @@ engine.on('stateChange', (state) => {
   chatStatusText.textContent = state === 'IDLE' ? 'Sẵn sàng' : state === 'FETCHING' ? 'Đang tạo chat' : 'Đang phát';
   controls.setRunning(state !== 'IDLE');
 });
-engine.on('error', (message) => {
-  showNotice(message, true);
-  controls.setRunning(false);
-  chatStatusText.textContent = 'Có lỗi';
-});
 
 function showNotice(message: string, isError: boolean): void {
   appNotice.textContent = message;
@@ -79,4 +74,4 @@ function showNotice(message: string, isError: boolean): void {
   }, 6500);
 }
 
-telemetry.update({ state: 'IDLE', buffer: 0, totalRequests: 0 });
+telemetry.update({ state: 'IDLE', buffer: 0, totalRequests: 0, notice: '' });

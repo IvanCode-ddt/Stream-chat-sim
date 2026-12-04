@@ -1,7 +1,6 @@
 import type { GeneratedChatMessage, StreamConfig } from '../types/chat';
 
-const GEMINI_ENDPOINT =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 interface GeminiResponse {
   candidates?: Array<{
@@ -105,37 +104,46 @@ export async function generateChatBatch(
     throw new Error('Chưa cấu hình VITE_GEMINI_API_KEY trong file .env');
   }
 
-  let response: Response;
-  try {
-    response = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
+  const requestBody = JSON.stringify({
+    system_instruction: {
+      parts: [{ text: createSystemPrompt(config) }],
+    },
+    contents: [{ role: 'user', parts: [{ text: 'Tạo lô chat livestream tiếp theo.' }] }],
+    generationConfig: {
+      responseMimeType: 'application/json',
+      responseSchema: RESPONSE_SCHEMA,
+      temperature: 0.95,
+    },
+  });
+  const requestModel = (model: string): Promise<Response> =>
+    fetch(`${GEMINI_ENDPOINT}/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal,
-      body: JSON.stringify({
-        system_instruction: {
-          parts: [{ text: createSystemPrompt(config) }],
-        },
-        contents: [{ role: 'user', parts: [{ text: 'Tạo lô chat livestream tiếp theo.' }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          responseSchema: RESPONSE_SCHEMA,
-          temperature: 0.95,
-        },
-      }),
+      body: requestBody,
     });
+
+  let response: Response;
+  try {
+    response = await requestModel('gemini-2.5-flash');
+    if (response.status === 404) {
+      response = await requestModel('gemini-2.5-flash-lite');
+    }
   } catch (error) {
     if (signal.aborted) throw error;
     throw new Error('Không thể kết nối Gemini. Kiểm tra mạng và thử lại.');
   }
 
   if (!response.ok) {
+    const errData = (await response.json().catch(() => null)) as GeminiResponse | null;
+    const detail = errData?.error?.message || `HTTP ${response.status}`;
     if (response.status === 429) {
-      throw new Error('Gemini đang giới hạn tần suất (429). Vui lòng chờ một chút rồi thử lại.');
+      throw new Error(`Gemini đang giới hạn tần suất (429): ${detail}`);
     }
     if (response.status === 400 || response.status === 401 || response.status === 403) {
-      throw new Error(`Gemini từ chối API Key (HTTP ${response.status}). Hãy kiểm tra key và quyền truy cập Gemini API.`);
+      throw new Error(`Gemini từ chối API Key (HTTP ${response.status}): ${detail}`);
     }
-    throw new Error(`Gemini gặp lỗi HTTP ${response.status}. Vui lòng thử lại sau.`);
+    throw new Error(`Gemini API error: ${detail}`);
   }
 
   let payload: GeminiResponse;
